@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "44bcd7cdfd1cbcd8909739441c070b4f40ca0498bcf8118c443a87b3764d4701",
-      "source": {
-        "revision": "4ec77c76266d55a9867b4c1ff48e7789b58ec525",
-        "path": "README.md",
-        "sha256": "7a72aa4e58a9f9dc8833b45d4dca7532fb74915ff5ec9972bfe276ee80e9ca79",
-        "authors": [
-          "Tomas Laris",
-          "James C. McMahon"
-        ],
-        "locator": "OEIS A401895, revision twelve, lines two to six, eight to ten and fifteen to nineteen, data, least indices, finite search, linked table and examples",
-        "prior_credit": "Tomas Laris reported the first indices, examples and finite range. James C. McMahon supplied the extended table. Results on repdigits in Open Math Agents cover the one-digit-count test beyond this range. The other counts and their first indices are separate data."
-      },
       "reading": {
         "en": {
           "statement": "For a positive integer $n$, reverse the digits in its usual decimal expansion and read the result as an integer $r(n)$. Discard leading zeros in the reversal. Let $a(n)$ be the number of distinct decimal digits in $n\\,r(n)$.\n\nFor every $1\\le n\\le10000$, $a(n)$ agrees with row $n$ of James C. McMahon’s table linked in A401895. All ten thousand values are included in the target.\n\nThe first indices where $a(n)$ equals $1,2,\\ldots,10$, in this order, are $$1,4,13,17,119,147,1069,1089,10396,14979.$$ For counts from $3$ through $10$, the product at the corresponding first index contains a zero.\n\nAmong $1\\le n<10^6$, exactly $1,2,3$ have $a(n)=1$.\n\nThe examples are $10\\cdot1=10$, $12\\cdot21=252$, $17\\cdot71=1207$, $119\\cdot911=108409$ and $14979\\cdot97941=1467058239$. Their counts are $2,2,4,5,10$, respectively. In particular $a(10)=2$ while $a(r(10))=a(1)=1$.",
@@ -36,7 +23,44 @@
           "title": "整数与倒序数之积的数字种数表和首次出现位置",
           "value": "十个首现位置中有两个超出附表范围。五个例子还说明了末尾零与重复数字的处理。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Fifty rows of two hundred decimal characters store the ten thousand counts with one character per term. Each is below ten. The zero-based row and column identify input one greater than the array index. The ten minima use a separate list. At indices two through nine in that list the counts are three through ten. The finite search includes one and excludes one million.",
+        "correspondence": {
+          "conclusion": "All linked values, ten first indices, eight zero witnesses, finite single-digit test and five examples hold.",
+          "correspondence": "Nat.digits lists the decimal digits with units first. Reversing that list and using Nat.ofDigits gives the numerical reversal even for a trailing zero. Multiplication precedes the second digit expansion. Conversion to a finite set counts each symbol once, including zero when present. Only positive inputs are involved. Fifty rows of two hundred decimal characters store the ten thousand counts with one character per term. Each is below ten. The zero-based row and column identify input one greater than the array index. The ten minima use a separate list. At indices two through nine in that list the counts are three through ten. The finite search includes one and excludes one million.",
+          "definitions": "Use the usual decimal expansion without padding. A zero appearing in the product counts as a digit. Multiple occurrences of a digit count once.",
+          "hypotheses": "Positive inputs in the stated ranges, with smaller positive candidates tested separately for each first index.",
+          "reviewer": "site-review-6IIRib3Pbhpn_2OEgWpBGntyoYgOpTvcsZTGM1Q3lzM",
+          "scope": "Fifty rows of two hundred decimal characters store the ten thousand counts with one character per term. Each is below ten. The zero-based row and column identify input one greater than the array index. The ten minima use a separate list. At indices two through nine in that list the counts are three through ten. The finite search includes one and excludes one million.",
+          "source_statement": "For a positive integer $n$, reverse the digits in its usual decimal expansion and read the result as an integer $r(n)$. Discard leading zeros in the reversal. Let $a(n)$ be the number of distinct decimal digits in $n\\,r(n)$.\n\nFor every $1\\le n\\le10000$, $a(n)$ agrees with row $n$ of James C. McMahon’s table linked in A401895. All ten thousand values are included in the target.\n\nThe first indices where $a(n)$ equals $1,2,\\ldots,10$, in this order, are $$1,4,13,17,119,147,1069,1089,10396,14979.$$ For counts from $3$ through $10$, the product at the corresponding first index contains a zero.\n\nAmong $1\\le n<10^6$, exactly $1,2,3$ have $a(n)=1$.\n\nThe examples are $10\\cdot1=10$, $12\\cdot21=252$, $17\\cdot71=1207$, $119\\cdot911=108409$ and $14979\\cdot97941=1467058239$. Their counts are $2,2,4,5,10$, respectively. In particular $a(10)=2$ while $a(r(10))=a(1)=1$."
+        },
+        "dependencies": "Natural number arithmetic, base ten digit lists, list reversal, numeric reconstruction and finite set cardinality.",
+        "domains": "Use the usual decimal expansion without padding. A zero appearing in the product counts as a digit. Multiple occurrences of a digit count once.",
+        "evidence": {
+          "audit_sha256": "d69fbaafacdcb9be3a5f76a4598899a81b2063643018d64d7c3bb39b3b6ce2b6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eeeda98e05983f6c152b8ecfabdf39c656cafa03ba9e267bdd84388ace26c1d9"
+        },
+        "nonvacuity": "The first three products are one, four and nine. The product for ten is ten and uses two symbols. The linked table has exactly ten thousand consecutive numbered rows.",
+        "preparer": "site-publication-4ec77c76266d55a9867b4c1ff48e7789b58ec525",
+        "reviewer": "site-review-6IIRib3Pbhpn_2OEgWpBGntyoYgOpTvcsZTGM1Q3lzM",
+        "source_sha256": "7a72aa4e58a9f9dc8833b45d4dca7532fb74915ff5ec9972bfe276ee80e9ca79",
+        "target_digest": "44bcd7cdfd1cbcd8909739441c070b4f40ca0498bcf8118c443a87b3764d4701"
+      },
+      "source": {
+        "authors": [
+          "Tomas Laris",
+          "James C. McMahon"
+        ],
+        "locator": "OEIS A401895, revision twelve, lines two to six, eight to ten and fifteen to nineteen, data, least indices, finite search, linked table and examples",
+        "path": "README.md",
+        "prior_credit": "Tomas Laris reported the first indices, examples and finite range. James C. McMahon supplied the extended table. Results on repdigits in Open Math Agents cover the one-digit-count test beyond this range. The other counts and their first indices are separate data.",
+        "revision": "4ec77c76266d55a9867b4c1ff48e7789b58ec525",
+        "sha256": "7a72aa4e58a9f9dc8833b45d4dca7532fb74915ff5ec9972bfe276ee80e9ca79"
+      },
+      "state": "ready",
+      "target_digest": "44bcd7cdfd1cbcd8909739441c070b4f40ca0498bcf8118c443a87b3764d4701"
     }
   }
 }
